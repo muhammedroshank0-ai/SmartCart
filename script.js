@@ -11,7 +11,7 @@ let editId = null;
 function emptyData() {
   return { budget: 0, cart: [], checklist: [], prices: [], history: [], gstOn: false, gstRate: 5, dark: false };
 }
-
+ 
 const $ = id => document.getElementById(id);
 const val = id => $(id).value.trim() === '' ? NaN : Number($(id).value);
 const round = n => Math.round(Number((n * 100).toFixed(6))) / 100;

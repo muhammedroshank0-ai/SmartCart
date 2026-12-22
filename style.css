@@ -1,0 +1,43 @@
+:root { --bg: #fff; --text: #333; --line: #bbb; --green: #2e7d32; }
+body.dark { --bg: #262626; --text: #fff; --line: #666; }
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+
+header { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; background: var(--green); color: #fff; }
+header h1 { margin: 0; font-size: 24px; }
+header button { border: 1px solid #fff; }
+
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 1000px; margin: 0 auto; padding: 12px; }
+section { min-width: 0; border: 1px solid var(--line); padding: 12px; }
+.full { grid-column: 1 / -1; }
+h2 { margin: 0 0 10px; font-size: 18px; }
+
+.row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-bottom: 8px; }
+label { display: flex; flex-direction: column; flex: 1 1 130px; gap: 3px; font-size: 14px; }
+.check { flex-direction: row; align-items: center; margin: 8px 0; }
+
+input, select, button { font: inherit; padding: 6px 10px; min-height: 36px; }
+input, select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+input[type="checkbox"] { width: 18px; min-height: 18px; }
+button { background: var(--green); color: #fff; border: 1px solid var(--green); border-radius: 3px; cursor: pointer; }
+
+ul { list-style: none; padding: 0; }
+li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.done { text-decoration: line-through; }
+
+#summary p { display: flex; justify-content: space-between; margin: 5px 0; }
+#warning { background: var(--text); color: var(--bg); padding: 8px; font-weight: bold; }
+.result { font-weight: bold; color: var(--green); }
+body.dark .result { color: #81c784; }
+#receipt { display: none; }
+
+@media (max-width: 700px) {
+  main { grid-template-columns: 1fr; padding: 8px; }
+}
+
+@media print {
+  body, body.dark { background: #fff; color: #000; }
+  body > * { display: none; }
+  body > #receipt { display: block; padding: 15px; }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartCart – Smart Shopping Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SmartCart</h1>
+    <button type="button" id="darkBtn">Dark mode</button>
+  </header>
+
+  <main>
+    <section>
+      <h2>Budget</h2>
+      <form id="budgetForm" class="row">
+        <label>My budget (₹) <input type="number" id="budget" min="0" max="10000000" step="0.01" required></label>
+        <button>Set</button>
+      </form>
+      <label class="check"><input type="checkbox" id="gstOn"> Add GST</label>
+      <label>GST % <input type="number" id="gstRate" min="0" max="100" step="0.01"></label>
+      <div id="summary"></div>
+      <p id="warning" role="alert" hidden></p>
+    </section>
+
+    <section>
+      <h2 id="formTitle">Add product</h2>
+      <form id="productForm" class="row">
+        <label>name <input id="name" maxlength="40" required></label>
+        <label>price (₹) <input type="number" id="price" min="0.01" max="10000000" step="0.01" required></label>
+        <label>qty <input type="number" id="qty" min="1" max="999" value="1" required></label>
+        <label>category <select id="category"></select></label>
+        <label>offer <select id="offer"></select></label>
+        <label>Offer value (% or ₹) <input type="number" id="offerValue" min="0" step="0.01" value="0"></label>
+        <button id="saveBtn">Add product</button>
+        <button type="reset">Clear</button>
+      </form>
+    </section>
+
+    <section class="full">
+      <h2>My cart</h2>
+      <div class="row">
+        <label>Search <input type="search" id="search"></label>
+        <label>Category <select id="filter"><option value="">All</option></select></label>
+        <label>Sort
+          <select id="sort">
+            <option value="">as added</option>
+            <option value="low">price low to high</option>
+            <option value="high">price high to low</option>
+          </select>
+        </label>
+      </div>
+      <ul id="cart"></ul>
+      <button type="button" id="printBtn">print receipt</button>
+      <button type="button" id="finishBtn">done shopping</button>
+    </section>
+
+    <section>
+      <h2>checklist</h2>
+      <form id="checkForm" class="row">
+        <label>need to buy <input id="checkName" maxlength="40" required></label>
+        <button>add</button>
+      </form>
+      <ul id="checklist"></ul>
+    </section>
+
+    <section>
+      <h2>store prices</h2>
+      <p>put the pack size in the name (like “Milk 1L”). Only identical names are compared.</p>
+      <form id="storeForm" class="row">
+        <label>product and size <input id="storeItem" maxlength="40" placeholder="Milk 1L" required></label>
+        <label>Store <input id="storeName" maxlength="40" required></label>
+        <label>price (₹) <input type="number" id="storePrice" min="0.01" max="10000000" step="0.01" required></label>
+        <button>ssave</button>
+      </form>
+      <ul id="prices"></ul>
+    </section>
+
+    <section>
+      <h2>unit price</h2>
+      <form id="unitForm">
+        <div class="row">
+          <label>pack A (₹) <input type="number" id="priceA" min="0.01" max="10000000" step="0.01" required></label>
+          <label>size <input type="number" id="sizeA" min="0.001" step="any" required></label>
+          <label>unit <select id="unitA"></select></label>
+        </div>
+        <div class="row">
+          <label>pack B (₹) <input type="number" id="priceB" min="0.01" max="10000000" step="0.01" required></label>
+          <label>size <input type="number" id="sizeB" min="0.001" step="any" required></label>
+          <label>unit <select id="unitB"></select></label>
+        </div>
+        <button>Compare</button>
+      </form>
+      <p id="unitResult" class="result"></p>
+    </section>
+
+    <section>
+      <h2>discount</h2>
+      <form id="discountForm" class="row">
+        <label>price (₹) <input type="number" id="dPrice" min="0.01" max="10000000" step="0.01" required></label>
+        <label>discount % <input type="number" id="dPercent" min="0" max="100" step="0.01" required></label>
+        <button>calculate</button>
+      </form>
+      <p id="discountResult" class="result"></p>
+
+      <h2>Buy 1 Get 1</h2>
+      <form id="bogoForm" class="row">
+        <label>price each (₹) <input type="number" id="bPrice" min="0.01" max="10000000" step="0.01" required></label>
+        <label>how many items <input type="number" id="bQty" min="1" max="999" required></label>
+        <button>calculate</button>
+      </form>
+      <p id="bogoResult" class="result"></p>
+    </section>
+
+    <section>
+      <h2>which offer is better?</h2>
+      <form id="offerForm" class="row">
+        <label>price each (₹) <input type="number" id="oPrice" min="0.01" max="10000000" step="0.01" required></label>
+        <label>Qty <input type="number" id="oQty" min="1" max="999" required></label>
+        <label>Offer A <select id="typeA"></select></label>
+        <label>A value <input type="number" id="valueA" min="0" step="0.01" value="0"></label>
+        <label>Offer B <select id="typeB"></select></label>
+        <label>B value <input type="number" id="valueB" min="0" step="0.01" value="0"></label>
+        <button>compare</button>
+      </form>
+      <p id="offerResult" class="result"></p>
+    </section>
+
+    <section class="full">
+      <h2>History</h2>
+      <ul id="history"></ul>
+    </section>
+  </main>
+
+  <div id="receipt"></div>
+  <script src="script.js"></script>
+</body>
+</html>

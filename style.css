@@ -16,7 +16,7 @@ h2 { margin: 0 0 10px; font-size: 18px; }
 .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-bottom: 8px; }
 label { display: flex; flex-direction: column; flex: 1 1 130px; gap: 3px; font-size: 14px; }
 .check { flex-direction: row; align-items: center; margin: 8px 0; }
-
+ 
 input, select, button { font: inherit; padding: 6px 10px; min-height: 36px; }
 input, select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); }
 input[type="checkbox"] { width: 18px; min-height: 18px; }
